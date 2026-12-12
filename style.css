@@ -40,10 +40,13 @@ ul, ol { list-style: none; }
 .nav nav a:hover { color: var(--text); }
 
 /* ---------- Hero ---------- */
-.hero { padding: 104px 24px 88px; }
+.hero {
+  padding: 72px 24px 64px;
+  display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center;
+}
 .eyebrow { color: var(--accent); font-weight: 600; font-size: 0.95rem; margin-bottom: 16px; }
 .hero h1 {
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-size: clamp(2.1rem, 4.4vw, 3.2rem);
   line-height: 1.1; letter-spacing: -0.03em;
   max-width: 18ch; margin-bottom: 22px;
 }
@@ -51,13 +54,15 @@ ul, ol { list-style: none; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
 .stats {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  margin-top: 64px; border: 1px solid var(--line); border-radius: var(--radius);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
 }
-.stat { padding: 22px 24px; }
-.stat + .stat { border-left: 1px solid var(--line); }
-.stat strong { display: block; font-size: 1.6rem; letter-spacing: -0.02em; }
-.stat span { color: var(--muted); font-size: 0.9rem; }
+.stat {
+  padding: 24px; border-radius: var(--radius);
+  background: var(--soft); border: 1px solid var(--line);
+}
+.stat strong { display: block; font-size: 2rem; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 6px; }
+.stat:first-child strong { color: var(--accent); }
+.stat span { display: block; color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
 
 .btn {
   display: inline-block; padding: 11px 22px;
@@ -70,8 +75,8 @@ ul, ol { list-style: none; }
 .btn-primary:hover { background: #000; }
 
 /* ---------- Sections ---------- */
-.section { padding: 80px 24px; border-top: 1px solid var(--line); }
-.section-head { margin-bottom: 40px; }
+.section { padding: 56px 24px; border-top: 1px solid var(--line); }
+.section-head { margin-bottom: 28px; }
 .section-head h2 { font-size: 1.8rem; letter-spacing: -0.02em; line-height: 1.2; }
 .section-head p { color: var(--muted); margin-top: 8px; }
 
@@ -88,7 +93,7 @@ ul, ol { list-style: none; }
 .bullets strong { color: var(--text); font-weight: 600; }
 
 /* ---------- About ---------- */
-.about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; align-items: start; }
+.about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: start; }
 .about-text { display: grid; gap: 16px; font-size: 1.05rem; color: var(--muted); }
 .facts { display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); }
 .facts div { padding: 16px 20px; }
@@ -108,10 +113,10 @@ ul, ol { list-style: none; }
 }
 
 /* ---------- Experience ---------- */
-.jobs { display: grid; gap: 20px; }
+.jobs { display: grid; gap: 16px; }
 .job {
-  display: grid; grid-template-columns: 200px 1fr; gap: 32px;
-  padding: 28px; border: 1px solid var(--line); border-radius: var(--radius);
+  display: grid; grid-template-columns: 180px 1fr; gap: 28px;
+  padding: 24px 28px; border: 1px solid var(--line); border-radius: var(--radius);
 }
 .job-meta { display: grid; gap: 6px; align-content: start; }
 .date {
@@ -124,10 +129,10 @@ ul, ol { list-style: none; }
 .company { color: var(--muted); font-weight: 500; margin: 2px 0 16px; }
 
 /* ---------- Projects ---------- */
-.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .card {
   display: flex; flex-direction: column; gap: 14px;
-  padding: 28px; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px; border: 1px solid var(--line); border-radius: var(--radius);
   transition: border-color .15s, box-shadow .15s;
 }
 .card:hover { border-color: #cfd3db; box-shadow: 0 6px 24px rgba(16, 24, 40, 0.06); }
@@ -159,14 +164,13 @@ ul, ol { list-style: none; }
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .nav nav { display: none; }
-  .hero { padding: 72px 24px 64px; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .stat:nth-child(3) { border-left: 0; }
-  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .hero { padding: 48px 24px 48px; grid-template-columns: 1fr; gap: 36px; }
+  .stat { padding: 18px; }
+  .stat strong { font-size: 1.6rem; }
   .about-grid, .cards, .cert-grid, .edu-grid { grid-template-columns: 1fr; }
   .about-grid { gap: 32px; }
   .skill-row { grid-template-columns: 1fr; gap: 10px; }
   .job { grid-template-columns: 1fr; gap: 14px; padding: 22px; }
   .job-meta { grid-auto-flow: column; justify-content: start; align-items: center; gap: 12px; }
-  .section { padding: 64px 24px; }
+  .section { padding: 44px 24px; }
 }
